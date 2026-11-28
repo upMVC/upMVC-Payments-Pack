@@ -4,6 +4,17 @@ All notable changes to `bitshost/upmvc-payments-pack`.
 
 ## [Unreleased]
 
+## [0.2.2] — RBAC on payment status + safer API (2026-11-28)
+
+### Security
+- **`PATCH /api/payments/{id}/status`** — `platform_admin` only; refused for online drivers (`stripe` / `paypal`); use webhooks instead.
+- **`POST /api/payments`** — role gate (`tenant_owner` / `platform_admin`); no `$e->getMessage()` / `'raw'` leak (safe bank fields from `raw` / `raw.bank` only).
+- **`PaymentRecord::find()`** — platform-admin lookup by id (no tenant scope).
+- **`requireFields` / `success(..., 201)`** — aligned with kernel `BaseApiController` signature.
+
+### Tests
+- Source guard: updateStatus is platform_admin + offline-only; no exception/`raw` leak in create.
+
 ## [0.2.1] — PHPStan 2 + composer check (2026-11-26)
 
 ### Changed
