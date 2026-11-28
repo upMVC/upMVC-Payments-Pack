@@ -46,6 +46,17 @@ final class PaymentRecord
         return (int) $pdo->lastInsertId();
     }
 
+    public static function find(int $id): ?array
+    {
+        $pdo = (new Database())->getConnection();
+        $stmt = $pdo->prepare(
+            'SELECT * FROM payment_intents WHERE id = :id LIMIT 1'
+        );
+        $stmt->execute([':id' => $id]);
+        $row = $stmt->fetch(PDO::FETCH_ASSOC);
+        return $row === false ? null : $row;
+    }
+
     public static function findForTenant(int $tenantId, int $id): ?array
     {
         $pdo = (new Database())->getConnection();

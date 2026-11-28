@@ -125,4 +125,18 @@ final class PaymentsKernelTest extends TestCase
         $this->assertStringContainsString('tenant_id', $sql);
         $this->assertStringContainsString('fk_pay_tenant', $sql);
     }
+
+    public function testUpdateStatusIsPlatformAdminAndOfflineOnly(): void
+    {
+        $src = (string) file_get_contents(
+            dirname(__DIR__, 2) . '/src/Modules/Api/Modules/Payments/Controller.php'
+        );
+        $this->assertStringContainsString("role !== 'platform_admin'", $src);
+        $this->assertStringContainsString('OFFLINE_DRIVERS', $src);
+        $this->assertStringContainsString('Status override not allowed for online drivers', $src);
+        $this->assertStringContainsString('Payment gateway unavailable', $src);
+        $this->assertStringNotContainsString("Payment driver error: ' . \$e->getMessage()", $src);
+        $this->assertStringNotContainsString("'raw'           => \$result['raw']", $src);
+    }
 }
+
