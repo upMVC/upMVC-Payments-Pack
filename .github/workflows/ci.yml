@@ -26,6 +26,8 @@ jobs:
           composer update --prefer-dist --no-interaction --no-progress
         env:
           COMPOSER_MIRROR_PATH_REPOS: 1
+      - name: Composer audit
+        run: composer audit --no-dev
       - name: PHPUnit
         run: vendor/bin/phpunit
       - name: PHPStan
