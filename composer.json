@@ -15,7 +15,8 @@
     },
     "suggest": {
         "stripe/stripe-php": "Required only when PAYMENTS_DRIVER=stripe (StripeGateway).",
-        "paypal/paypal-server-sdk": "Required only when PAYMENTS_DRIVER=paypal (PayPalGateway — Order/Capture wiring in progress)."
+        "paypal/paypal-server-sdk": "Required only when PAYMENTS_DRIVER=paypal (PayPalGateway — Order/Capture wiring in progress).",
+        "netopia/payment2": "Optional for X.509 IPN JWT verification when PAYMENTS_DRIVER=netopia (NetopiaGateway uses Netopia API v2 key-based flow)."
     },
     "authors": [
         {
@@ -44,6 +45,7 @@
         "billing",
         "module-pack",
         "stripe",
+        "netopia",
         "multi-tenant"
     ],
     "homepage": "https://upmvc.com",

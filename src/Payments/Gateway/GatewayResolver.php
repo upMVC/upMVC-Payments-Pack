@@ -7,7 +7,7 @@ use App\Etc\Config\Environment;
 /**
  * Resolve the active gateway from PAYMENTS_DRIVER (.env) or an explicit name.
  *
- * Built-ins: manual, cash, bank_transfer, stripe, paypal.
+ * Built-ins: manual, cash, bank_transfer, stripe, paypal, netopia.
  * Stripe/PayPal SDKs are optional Composer packages (see composer suggest).
  */
 final class GatewayResolver
@@ -64,5 +64,6 @@ final class GatewayResolver
         self::register('bank_transfer', static fn(): PaymentGatewayInterface => new BankTransferGateway());
         self::register('stripe', static fn(): PaymentGatewayInterface => new StripeGateway());
         self::register('paypal', static fn(): PaymentGatewayInterface => new PayPalGateway());
+        self::register('netopia', static fn(): PaymentGatewayInterface => new NetopiaGateway());
     }
 }
