@@ -8,7 +8,7 @@ use App\Etc\Config\Environment;
  * Offline bank / wire transfer — pending until funds clear and staff (or reconciliation) marks succeeded.
  * Bank details come from host .env (never hard-code IBANs in the pack).
  */
-final class BankTransferGateway implements PaymentGatewayInterface
+final class BankTransferGateway implements PaymentGatewayInterface, RefundableGatewayInterface
 {
     public function name(): string
     {
@@ -47,6 +47,16 @@ final class BankTransferGateway implements PaymentGatewayInterface
     public function parseWebhook(string $payload, array $headers): ?array
     {
         return null;
+    }
+
+    public function refundPayment(string $providerRef, ?int $amountCents = null, ?string $reason = null): array
+    {
+        return [
+            'status'         => 'refunded',
+            'refund_ref'     => 'bref_' . bin2hex(random_bytes(8)),
+            'refunded_cents' => $amountCents,
+            'raw'            => ['driver' => 'bank_transfer', 'reason' => $reason],
+        ];
     }
 
     /** @return array{iban:?string,bic:?string,beneficiary:?string,bank_name:?string} */

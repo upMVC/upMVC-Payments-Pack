@@ -4,6 +4,27 @@ All notable changes to `bitshost/upmvc-payments-pack`.
 
 ## [Unreleased]
 
+## [0.3.0] — Inbound webhooks, idempotency keys & refunds (2026-12-26)
+
+Requires **upMVC `^2.8.4`** and **upMVC-SaaS-Pack `^1.4`**.
+
+### Added
+- **Built-in webhook routes** — `POST /api/payments/webhooks/stripe` and `POST /api/payments/webhooks/netopia` (`['cors', 'rate_limit']`).
+- **`WebhookProcessor`** — fail-closed amount & currency verification before settling a payment as `succeeded`, prevents regressing `refunded` payments, and derives stable replay-protection event IDs.
+- **Netopia server-to-server settlement check** — inbound Netopia IPN claiming `succeeded` is confirmed via `NetopiaGateway::retrievePayment()` (`/operation/status`) before settling.
+- **Pure-PHP Stripe HMAC-SHA256 verification** — `StripeGateway::verifySignature()` with replay tolerance (works even when `stripe/stripe-php` is not installed).
+- **Idempotency keys** — `POST /api/payments` honours `Idempotency-Key` header (or `idempotency_key` body field) per tenant, returning the existing payment (`200`) on retry instead of double-charging.
+- **Refunds** — optional `RefundableGatewayInterface` implemented by `StripeGateway`, `ManualGateway`, `CashGateway`, and `BankTransferGateway`, plus `POST /api/payments/{id}/refund`.
+- **Migration `002_payments_idempotency_webhooks.sql`** — adds `idempotency_key` (unique per tenant), `refunded_cents`, and `payment_webhook_events` table.
+- **Kernel `Events`** — emits `payments.webhook.processed` and `payments.refunded` so host apps react cleanly without re-implementing webhook endpoints.
+
+### Changed
+- Raised Composer floor to `bitshost/upmvc: ^2.8.4` and `bitshost/upmvc-saas-pack: ^1.4`.
+- Updated `Controller::updateStatus()` docblock to explicitly list `netopia` among online drivers blocked from manual status override.
+
+### Tests
+- `WebhooksAndRefundTest`: Stripe HMAC signature & replay window, Stripe/Netopia webhook amount/currency parsing, `WebhookProcessor` fail-closed transitions, offline `RefundableGatewayInterface`, and migration `002` guard.
+
 ## [0.2.4] — Netopia Payments API v2 gateway (2026-12-13)
 
 ### Added

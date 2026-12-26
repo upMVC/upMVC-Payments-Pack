@@ -6,8 +6,8 @@
     "prefer-stable": true,
     "require": {
         "php": ">=8.3",
-        "bitshost/upmvc": "^2.5",
-        "bitshost/upmvc-saas-pack": "^1.1"
+        "bitshost/upmvc": "^2.8.4",
+        "bitshost/upmvc-saas-pack": "^1.4"
     },
     "require-dev": {
         "phpunit/phpunit": "^11.0",

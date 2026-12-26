@@ -4,7 +4,7 @@ Installable payments pack for upMVC SaaS apps (`bitshost/upmvc-payments-pack`).
 
 **Separate from** [`upmvc-saas-pack`](https://github.com/upMVC/upMVC-SaaS-Pack) (tenancy + Harvest ops).
 
-**Current release:** [**v0.2.4**](https://github.com/upMVC/upMVC-Payments-Pack/releases/tag/v0.2.4) — `manual`, `cash`, `bank_transfer`, `stripe`, `netopia` (API v2 hosted checkout + IPN), and `paypal` (stub).
+**Current release:** [**v0.3.0**](https://github.com/upMVC/upMVC-Payments-Pack/releases/tag/v0.3.0) — built-in Stripe & Netopia webhook routes (fail-closed amount/currency verification + replay protection), `Idempotency-Key` on create, `RefundableGatewayInterface` + `POST /api/payments/{id}/refund`, and upMVC `Events` (`payments.webhook.processed`, `payments.refunded`).
 
 ## Architecture
 
@@ -78,9 +78,14 @@ Run host migrations (kernel → saas-pack → payments-pack → app).
 | Method | Path | Role |
 |--------|------|------|
 | GET | `/api/payments/drivers` | List built-in drivers |
-| POST | `/api/payments` | Create intent (`amount_cents`, `currency`, optional `driver`) |
+| POST | `/api/payments` | Create intent (`amount_cents`, `currency`, optional `driver`, optional `Idempotency-Key` header) |
 | GET | `/api/payments/{id}` | Show (tenant-scoped) |
-| PATCH | `/api/payments/{id}/status` | Staff confirm offline (`status=succeeded` etc.) |
+| PATCH | `/api/payments/{id}/status` | Staff confirm offline (`status=succeeded` etc., `platform_admin` only) |
+| POST | `/api/payments/{id}/refund` | Full or partial refund (`platform_admin` or `tenant_owner`, `RefundableGatewayInterface`) |
+| POST | `/api/payments/webhooks/stripe` | Inbound Stripe webhook (rate-limited, HMAC verified, fail-closed amount check, replay-protected) |
+| POST | `/api/payments/webhooks/netopia` | Inbound Netopia API v2 IPN (rate-limited, server-to-server `/operation/status` verified, fail-closed amount check) |
+
+Host apps can listen to `Events::listen('payments.webhook.processed', ...)` and `Events::listen('payments.refunded', ...)` to react to settled payments without duplicating webhook routes.
 
 ## Library usage
 
