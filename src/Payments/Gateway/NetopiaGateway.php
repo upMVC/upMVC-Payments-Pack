@@ -193,11 +193,24 @@ final class NetopiaGateway implements PaymentGatewayInterface
         }
 
         $status = self::mapNetopiaStatus($code);
+        $ref    = $ntpId !== '' ? $ntpId : $orderId;
+
+        $rawAmount = $payment['amount'] ?? $order['amount'] ?? null;
+        $amountCents = (is_numeric($rawAmount) && (float) $rawAmount > 0)
+            ? (int) round(((float) $rawAmount) * 100)
+            : null;
+        $rawCurrency = $payment['currency'] ?? $order['currency'] ?? null;
+        $currency    = (is_string($rawCurrency) && trim($rawCurrency) !== '')
+            ? strtoupper(trim($rawCurrency))
+            : null;
 
         return [
             'event'        => 'netopia.ipn.' . $status,
-            'provider_ref' => $ntpId !== '' ? $ntpId : $orderId,
+            'event_id'     => 'netopia:' . $ref . ':' . $code,
+            'provider_ref' => $ref,
             'status'       => $status,
+            'amount_cents' => $amountCents,
+            'currency'     => $currency,
             'raw'          => $decoded,
         ];
     }
