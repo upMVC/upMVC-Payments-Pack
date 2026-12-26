@@ -4,6 +4,18 @@ All notable changes to `bitshost/upmvc-payments-pack`.
 
 ## [Unreleased]
 
+## [0.2.4] — Netopia Payments API v2 gateway (2026-12-13)
+
+### Added
+- **`NetopiaGateway`** (`netopia` driver) — API v2 key-based hosted checkout (`NETOPIA_API_KEY` + `NETOPIA_POS_SIGNATURE`, no private key required), sandbox/live toggle, and IPN parsing (supports constructor config for per-tenant SaaS credentials or `.env`).
+- Registered `netopia` in `GatewayResolver`.
+
+## [0.2.3] — Routes class contract fix (2026-12-12)
+
+### Fixed
+- Wrapped `src/Payments/Modules/Payments/Routes/Routes.php` in `class Routes` with `routes(Router $router): void` (matching upMVC auto-discovery contract) and fixed `addParamRoute()` HTTP methods argument.
+- Added `composer audit --no-dev` to CI.
+
 ## [0.2.2] — RBAC on payment status + safer API (2026-11-28)
 
 ### Security
