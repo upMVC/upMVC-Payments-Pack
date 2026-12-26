@@ -257,9 +257,10 @@ class Controller extends SaasApiController
             return;
         }
 
-        $rowTenantId = (int) ($row['tenant_id'] ?? 0);
+        $rowTenantId  = (int) ($row['tenant_id'] ?? 0);
         $appliedCents = isset($res['refunded_cents']) ? (int) $res['refunded_cents'] : $refundAmount;
-        PaymentRecord::recordRefund($rowTenantId, $id, $appliedCents, 'refunded');
+        $nextStatus   = ($alreadyRefund + $appliedCents) >= $totalCents ? 'refunded' : 'succeeded';
+        PaymentRecord::recordRefund($rowTenantId, $id, $appliedCents, $nextStatus);
 
         Events::emit('payments.refunded', [
             'payment_id'     => $id,
