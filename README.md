@@ -4,7 +4,7 @@ Installable payments pack for upMVC SaaS apps (`bitshost/upmvc-payments-pack`).
 
 **Separate from** [`upmvc-saas-pack`](https://github.com/upMVC/upMVC-SaaS-Pack) (tenancy + Harvest ops).
 
-**Current release:** [**v0.3.0**](https://github.com/upMVC/upMVC-Payments-Pack/releases/tag/v0.3.0) — built-in Stripe & Netopia webhook routes (fail-closed amount/currency verification + replay protection), `Idempotency-Key` on create, `RefundableGatewayInterface` + `POST /api/payments/{id}/refund`, and upMVC `Events` (`payments.webhook.processed`, `payments.refunded`).
+**Current release:** [**v0.3.1**](https://github.com/upMVC/upMVC-Payments-Pack/releases/tag/v0.3.1) — built-in Stripe & Netopia webhook routes (fail-closed amount/currency verification + replay protection), `Idempotency-Key` on create, `RefundableGatewayInterface` + `POST /api/payments/{id}/refund`, and upMVC `Events` (`payments.webhook.processed`, `payments.refunded`).
 
 ## Architecture
 
