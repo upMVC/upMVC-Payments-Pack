@@ -4,6 +4,10 @@ All notable changes to `bitshost/upmvc-payments-pack`.
 
 ## [Unreleased]
 
+## [0.3.1] — Packagist clean release (2026-12-27)
+
+Clean immutable release of all `0.3.0` features (inbound Stripe & Netopia webhooks, fail-closed `WebhookProcessor`, `Idempotency-Key`, `RefundableGatewayInterface` with partial-refund status fix, migration `002`) for Packagist. Use `^0.3.1` in Composer.
+
 ## [0.3.0] — Inbound webhooks, idempotency keys & refunds (2026-12-26)
 
 Requires **upMVC `^2.8.4`** and **upMVC-SaaS-Pack `^1.4`**.
